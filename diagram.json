@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "author": "Tiffany",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-xiao-esp32-s3", "id": "xiao", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-ili9341", "id": "tft", "top": -220, "left": 240, "attrs": {} },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "mpu",
+      "top": 180,
+      "left": 300,
+      "attrs": { "accelX": "0", "accelY": "0", "accelZ": "1" }
+    },
+    { "type": "wokwi-led", "id": "led1", "top": 180, "left": 40, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 260, "left": 90, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "tft:VCC", "xiao:3V3", "red", [] ],
+    [ "tft:GND", "xiao:GND", "black", [] ],
+    [ "tft:RST", "xiao:D0", "green", [] ],
+    [ "tft:CS", "xiao:D1", "green", [] ],
+    [ "tft:D/C", "xiao:D3", "green", [] ],
+    [ "tft:SCK", "xiao:D8", "blue", [] ],
+    [ "tft:MOSI", "xiao:D10", "violet", [] ],
+    [ "tft:LED", "xiao:3V3", "red", [] ],
+    [ "mpu:VCC", "xiao:3V3", "red", [] ],
+    [ "mpu:GND", "xiao:GND", "black", [] ],
+    [ "mpu:SDA", "xiao:D4", "cyan", [] ],
+    [ "mpu:SCL", "xiao:D5", "cyan", [] ],
+    [ "r1:1", "xiao:D7", "orange", [] ],
+    [ "r1:2", "led1:A", "orange", [] ],
+    [ "led1:C", "xiao:GND", "black", [] ]
+  ],
+  "serialMonitor": {
+    "display": "auto",
+    "newline": "lf"
+  }
+}
